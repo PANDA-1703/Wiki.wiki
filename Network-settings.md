@@ -44,11 +44,14 @@ sudo nano /etc/ssh/sshd_config
 ```shell
 Port 1234
 Protocol 2
+# Разрешённые пользователи
+AllowUsers myuser
 # Запрет входа в систему с правами root
 PermitRootLogin no
-
 # Отклонение пустых паролей
 PermitEmptyPasswords no
+# Установка тайм-аута сеанса
+ClientAliveInterval 600
 ```
 </details>
 
