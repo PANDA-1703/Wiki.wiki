@@ -38,3 +38,15 @@ sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.old
 ```shell
 sudo nano /etc/ssh/sshd_config
 ```
+<details>
+<summary>sshd_config</summary>
+
+```shell
+Port 1234
+Protocol 2
+PermitRootLogin no
+```
+</details>
+```shell
+sudo systemctl restart sshd
+```
