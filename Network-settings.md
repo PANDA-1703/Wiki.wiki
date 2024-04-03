@@ -31,3 +31,10 @@ sudo netplan apply
 ```shell
 ssh localhost
 ```
+Copy the default configuration:
+```shell
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.old
+```
+```shell
+sudo nano /etc/ssh/sshd_config
+```
