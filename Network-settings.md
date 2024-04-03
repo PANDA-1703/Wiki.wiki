@@ -60,3 +60,7 @@ MaxAuthTries 3
 ```shell
 sudo systemctl restart sshd
 ```
+or
+```shell
+sudo service sshd reload
+```
