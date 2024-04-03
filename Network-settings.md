@@ -45,6 +45,9 @@ sudo nano /etc/ssh/sshd_config
 Port 1234
 Protocol 2
 PermitRootLogin no
+
+# Отклонение пустых паролей
+PermitEmptyPasswrods no
 ```
 </details>
 ```shell
