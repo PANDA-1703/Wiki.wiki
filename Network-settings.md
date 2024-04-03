@@ -44,10 +44,11 @@ sudo nano /etc/ssh/sshd_config
 ```shell
 Port 1234
 Protocol 2
+# Запрет входа в систему с правами root
 PermitRootLogin no
 
 # Отклонение пустых паролей
-PermitEmptyPasswrods no
+PermitEmptyPasswords no
 ```
 </details>
 
