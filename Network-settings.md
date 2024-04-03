@@ -52,6 +52,8 @@ PermitRootLogin no
 PermitEmptyPasswords no
 # Установка тайм-аута сеанса
 ClientAliveInterval 600
+# Ограничение количества попыток аутентификации
+MaxAuthTries 3
 ```
 </details>
 
