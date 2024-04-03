@@ -21,8 +21,13 @@ network:
         addresses: [192.168.0.1, 1.1.1.1]
 
 ```
-
 Apply setting:
 ```shell
 sudo netplan apply
+```
+
+# Configuring SSH
+
+```shell
+ssh localhost
 ```
