@@ -1,2 +1,28 @@
 # Static IP
 
+```shell
+sudo cp /etc/netplan/00-installer-config.yml /etc/netplan/00-installer-config.yml.old
+sudo nano /etc/netplan/00-installer-config.yml
+```
+Change to:
+```shell
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp2s0:
+      addresses:
+        - 192.168.0.50/24
+      routes:
+        - to: 0.0.0.0/0
+          via: 192.168.0.1
+          on-link: true
+      nameservers:
+        addresses: [192.168.0.1, 1.1.1.1]
+
+```
+
+Apply setting:
+```shell
+sudo netplan apply
+```
