@@ -50,6 +50,7 @@ PermitRootLogin no
 PermitEmptyPasswrods no
 ```
 </details>
+
 ```shell
 sudo systemctl restart sshd
 ```
