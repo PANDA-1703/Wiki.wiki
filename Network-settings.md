@@ -104,3 +104,29 @@ And check it:
 df -h /mnt/hdd1
 df -h /mnt/hdd2
 ```
+In order for the partitions to be mounted automatically when the system boots, they must be added to the ***/etc/fstab***:
+```shell
+UUID=c61a6b31-c6f2-4ba2-8b5c-ee9e6c982088 /mnt/hdd1 ext4 defaults 0 0
+UUID=accf1ee9-8f08-4690-9ecd-2e2870543e7e /mnt/hdd2 ext4 defaults 0 0
+```
+
+# Samba
+Install:
+```shell
+sudo apt update
+sudo apt install samba
+```
+Edit ***smb.conf***:
+```shell
+sudo nano /etc/samba/smb.conf
+```
+```shell
+[hdd1]
+    path = /mnt/hdd1
+    read only = no
+    guest ok = yes
+```
+```shell
+sudo service smdb restart
+```
+In ***Windows***, in the file manager we write ```\\192.168.0.XX```
