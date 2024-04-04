@@ -83,27 +83,21 @@ sudo blkid
 ```
 We'll see something like this:
 ```shell
-/dev/sdb2: UUID="0c3b51cf-e679-4e16-bae5-a9707c3ff9ad" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="d2edcecd-2a85-4822-969c-81c84cfa206f"
-/dev/sdb3: UUID="3c237b1a-5d7d-4b00-aea2-e08b3e88d525" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="2d3dd40b-c6aa-4cc5-a7ae-9d6adf853f20"
-/dev/sdc2: UUID="accf1ee9-8f08-4690-9ecd-2e2870543e7e" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="b8f3c5ce-02"
+/dev/sdb2: UUID="0c3b51cf-e679-XXXX-XXXX-a9707c3ff9ad" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="d2edcecd-XXX-XXX-969c-81c84cfa206f"
+/dev/sdb3: UUID="3c237b1a-5d7d-XXXX-XXXX-e08b3e88d525" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="2d3dd40b-XXXX-XXXX-a7ae-9d6adf853f20"
+/dev/sdc2: UUID="accf1ee9-8f08-XXXX-XXXX-2e2870543e7e" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="b8XXXXe-02"
 /dev/sdc1: UUID="01E8-D8D9" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="b8f3c5ce-01"
-/dev/sda1: UUID="c61a6b31-c6f2-4ba2-8b5c-ee9e6c982088" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="03791029-01"
+/dev/sda1: UUID="c61a6b31-c6f2-XXXX-XXXX-ee9e6c982088" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="03XXX9-01"
 /dev/loop1: TYPE="squashfs"
-/dev/loop8: TYPE="squashfs"
-/dev/loop6: TYPE="squashfs"
-/dev/loop4: TYPE="squashfs"
-/dev/loop2: TYPE="squashfs"
-/dev/loop0: TYPE="squashfs"
-/dev/loop9: TYPE="squashfs"
-/dev/loop7: TYPE="squashfs"
+...
 /dev/loop5: TYPE="squashfs"
 /dev/loop3: TYPE="squashfs"
-/dev/sdb1: PARTUUID="2c34789a-6340-4ccd-8ad3-7203713b21f3"
+/dev/sdb1: PARTUUID="2c34789a-6340-4ccd-XXXX-7203713b21f3"
 ```
 Let's mount our disks:
 ```shell
-sudo mount UUID=c61a6b31-c6f2-4ba2-8b5c-ee9e6c982088 /mnt/hdd1
-sudo mount UUID=accf1ee9-8f08-4690-9ecd-2e2870543e7e /mnt/hdd2
+sudo mount UUID=c61a6b31-XXXX-XXXX-XXXX-ee9e6c982088 /mnt/hdd1
+sudo mount UUID=accf1ee9-8f08-XXXX-XXXX-2e2870543e7e /mnt/hdd2
 ```
 And check it:
 ```shell
