@@ -8,13 +8,11 @@ I used: [***XTLS***](https://github.com/XTLS/Xray-install) and
 
 
 Install & Upgrade Xray-core and geodata with `User=nobody`, but will NOT overwrite `User` in existing service files
-
 ```shell 
 bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install
 ```
 
-Update `geoip.dat` and `geosite.dat` only
-
+Update `geoip.dat` and `geosite.dat`
 ```shell
 bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install-geodata
 ```
