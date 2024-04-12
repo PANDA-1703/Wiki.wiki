@@ -17,7 +17,7 @@ Update `geoip.dat` and `geosite.dat`
 bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install-geodata
 ```
 
-* Then we need used guide [Clients](https://github.com/EvgenyNerush/easy-xray/blob/main/README.ru.md#клиенты).
+Then we need used guide is [Clients](https://github.com/EvgenyNerush/easy-xray/blob/main/README.ru.md#клиенты).
 
 
 Download the file `customgeo.dat` from [this repository](https://github.com/EvgenyNerush/easy-xray) and copy it to the folder `/usr/local/share/xray`. 
