@@ -20,7 +20,7 @@ bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release
 * Then we need used guide [Clients](https://github.com/EvgenyNerush/easy-xray/blob/main/README.ru.md#клиенты).
 
 
-Download the file `customgeo.dat` from this repository and copy it to the folder `/usr/local/share/xray`. 
+Download the file `customgeo.dat` from [this repository](https://github.com/EvgenyNerush/easy-xray) and copy it to the folder `/usr/local/share/xray`. 
 
 Create our configuration `config.json`:
 <details>
