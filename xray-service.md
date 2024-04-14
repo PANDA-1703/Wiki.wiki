@@ -22,7 +22,8 @@ Then we need used guide is [Clients](https://github.com/EvgenyNerush/easy-xray/b
 
 Download the file `customgeo.dat` from [this repository](https://github.com/EvgenyNerush/easy-xray) and copy it to the folder `/usr/local/share/xray`. 
 
-Create our configuration `config.json`:
+
+Create `config.json` (I exported the config from NekoRay):
 <details>
 <summary>config.json</summary>
 
