@@ -1,5 +1,4 @@
-# Docker
-## Portainer
+# Portainer
 Install:
 ```shell
 docker run -d \
