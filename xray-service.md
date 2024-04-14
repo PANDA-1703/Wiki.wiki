@@ -335,3 +335,7 @@ export https_proxy=http://127.0.0.1:2081
 export frp_proxy=http://127.0.0.1:2081
 export socks_proxy=http://127.0.0.1:2080
 ```
+Let's check how the proxy works
+```shell
+curl ipinfo.io
+```
