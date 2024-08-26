@@ -197,7 +197,7 @@ sudo systemctl start xray
 ```shell
 export http_proxy=http://127.0.0.1:2081
 export https_proxy=http://127.0.0.1:2081
-export frp_proxy=http://127.0.0.1:2081
+export ftp_proxy=http://127.0.0.1:2081
 export socks_proxy=http://127.0.0.1:2080
 ```
 Testing:
