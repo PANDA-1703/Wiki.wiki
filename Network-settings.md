@@ -113,7 +113,7 @@ UUID=accf1ee9-8f08-4690-9ecd-2e2870543e7e /mnt/hdd2 ext4 defaults 0 0
 # Samba
 [Guide](https://losst.pro/nastrojka-samba-v-ubuntu-15-10)
 
-Windows 10/11:
+**Windows 10/11:**
 
 Open the cmd (Administrator):
 
@@ -123,11 +123,11 @@ Add in the file:
 
 `192.168.0.1 server.domain.com server`
 
-Ubuntu-server. Samba.
+**Ubuntu-server. Samba.**
 
 Install:
 ```shell
-sudo apt update
+sudo apt update && sudo apt upgrade
 sudo apt install samba
 ```
 Copy old config:
