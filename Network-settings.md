@@ -111,22 +111,60 @@ UUID=accf1ee9-8f08-4690-9ecd-2e2870543e7e /mnt/hdd2 ext4 defaults 0 0
 ```
 
 # Samba
+[Guide](https://losst.pro/nastrojka-samba-v-ubuntu-15-10)
+
+Windows 10/11:
+
+Open the cmd (Administrator):
+
+`notepad C:\Windows\System32\drivers\etc\hosts`
+
+Add in the file:
+
+`192.168.0.1 server.domain.com server`
+
+Ubuntu-server. Samba.
+
 Install:
 ```shell
 sudo apt update
 sudo apt install samba
 ```
+Copy old config:
+
+```shell
+sudo mv /etc/samba/smb.conf /etc/samba/smb.conf.old
+```
+
 Edit ***smb.conf***:
 ```shell
 sudo nano /etc/samba/smb.conf
 ```
 ```shell
+[global]
+workgroup = WORKGROUP
+server string = %h server (Samba, Ubuntu)
+netbios name = Ubuntu Share
+dns proxy = no
+log file = /var/log/samba/log.%m
+max log size = 1000
+passdb backend = tdbsam
+unix password sync = yes
+passwd program = /usr/bin/passwd %u
+pam password change = yes
+map to guest = bad user
+usershare allow guests = yes
+#=============================
 [hdd1]
-    path = /mnt/hdd1
-    read only = no
-    guest ok = yes
+path = /samba/hdd1
+browsable = yes
+writable = yes
+guest ok = yes
+read only = no
 ```
 ```shell
 sudo service smdb restart
 ```
 In ***Windows***, in the file manager we write ```\\192.168.0.XX```
+
+```\\192.168.0.XX\hdd1```
