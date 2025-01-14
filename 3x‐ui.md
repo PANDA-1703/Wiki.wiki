@@ -37,7 +37,7 @@ sudo systemctl restart sshd
 Перезайти по ssh с новым портом.
 
 ## Fail2ban. Защита SSH от подбора пароля
-Guid: [fail2ban](https://timeweb.cloud/docs/unix-guides/block-ssh-brute-force-attacks-fail2ban)
+[Guid](https://timeweb.cloud/docs/unix-guides/block-ssh-brute-force-attacks-fail2ban)
 ```shell
 sudo apt install fail2ban
 sudo systemctl enable fail2ban
@@ -63,8 +63,27 @@ bantime = 43200
 ```shell
 sudo systemctl restart fail2ban.service
 ```
+## Установка сертификатов SSL
+[Guid](https://serverspace.ru/support/help/lets-encrypt-ubuntu-20-04/)
 
+```shell
+apt install python3-certbot-nginx
+```
 
+Команда для nginx:
+```shell
+sudo certbot --nginx --agree-tos --preferred-challenges http -d mydomain.ru
+```
+
+Смотрим, куда установились сертификаты.
+
+Далее в GUI 3x-ui в панели настроек вставляем пути до сертификатов.
+```shell
+Public: /etc/letsencrypt/live/pandabambyk.ru/fullchain.pem
+Private: /etc/letsencrypt/live/pandabambyk.ru/privkey.pem
+```
+
+Также, в консоли через main menu устанавливаем сертификаты: `18. SSL Certificates Management`.
 
 
 
