@@ -63,8 +63,16 @@ bantime = 43200
 ```shell
 sudo systemctl restart fail2ban.service
 ```
+
+
 ## Установка сертификатов SSL
 [Guid](https://serverspace.ru/support/help/lets-encrypt-ubuntu-20-04/)
+
+Откроем порты:
+```shell
+ufw allow 80
+ufw allow 443
+```
 
 ```shell
 apt install python3-certbot-nginx
