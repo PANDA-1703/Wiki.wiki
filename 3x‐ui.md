@@ -36,7 +36,7 @@ sudo systemctl restart sshd
 
 Перезайти по ssh с новым портом.
 
-## Fail2ban
+## Fail2ban. Защита SSH от подбора пароля
 Guid: [fail2ban](https://timeweb.cloud/docs/unix-guides/block-ssh-brute-force-attacks-fail2ban)
 ```shell
 sudo apt install fail2ban
