@@ -67,6 +67,7 @@ sudo systemctl restart fail2ban.service
 
 ## Установка сертификатов SSL
 [Guid](https://serverspace.ru/support/help/lets-encrypt-ubuntu-20-04/)
+_Для этого нам понадобится купленный домен._
 
 Откроем порты:
 ```shell
