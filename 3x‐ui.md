@@ -89,8 +89,8 @@ sudo certbot --nginx --agree-tos --preferred-challenges http -d mydomain.ru
 
 Далее в GUI 3x-ui в панели настроек вставляем пути до сертификатов.
 ```shell
-Public: /etc/letsencrypt/live/pandabambyk.ru/fullchain.pem
-Private: /etc/letsencrypt/live/pandabambyk.ru/privkey.pem
+Public: /etc/letsencrypt/live/mydomain.ru/fullchain.pem
+Private: /etc/letsencrypt/live/mydomain.ru/privkey.pem
 ```
 
 Также, в консоли через main menu устанавливаем сертификаты: `18. SSL Certificates Management`.
