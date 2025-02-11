@@ -66,6 +66,8 @@ sudo systemctl restart fail2ban.service
 
 ## Установка 3x-ui
 
+### Install & Upgrade
+
 [Guid](https://github.com/MHSanaei/3x-ui)
 ```shell
 bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh)
