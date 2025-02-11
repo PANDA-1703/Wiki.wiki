@@ -64,6 +64,60 @@ bantime = 43200
 sudo systemctl restart fail2ban.service
 ```
 
+## Установка 3x-ui
+
+[Guid](https://github.com/MHSanaei/3x-ui)
+```shell
+bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh)
+```
+
+### Docker
+Install Docker:
+```shell
+bash <(curl -sSL https://get.docker.com)
+```
+
+Clone repository:
+```shell
+git clone https://github.com/MHSanaei/3x-ui.git
+cd 3x-ui
+```
+
+Start service:
+```shell
+docker compose up -d
+```
+
+Add `--pull always` flag to make docker automatically recreate container if a newer image is pulled. See https://docs.docker.com/reference/cli/docker/container/run/#pull for more info.
+
+OR
+
+```shell
+docker run -itd \
+   -e XRAY_VMESS_AEAD_FORCED=false \
+   -v $PWD/db/:/etc/x-ui/ \
+   -v $PWD/cert/:/root/cert/ \
+   --network=host \
+   --restart=unless-stopped \
+   --name 3x-ui \
+   ghcr.io/mhsanaei/3x-ui:latest
+```
+
+Update to the Latest Version:
+```shell
+cd 3x-ui
+docker compose down
+docker compose pull 3x-ui
+docker compose up -d
+```
+
+Remove 3x-ui from Docker:
+```shell
+docker stop 3x-ui
+docker rm 3x-ui
+cd --
+rm -r 3x-ui
+```
 
 ## Установка сертификатов SSL
 [Guid](https://serverspace.ru/support/help/lets-encrypt-ubuntu-20-04/)
