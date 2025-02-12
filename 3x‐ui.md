@@ -32,6 +32,7 @@ MaxAuthTries 3
 
 ```shell
 sudo systemctl restart sshd
+reboot
 ```
 
 Перезайти по ssh с новым портом.
