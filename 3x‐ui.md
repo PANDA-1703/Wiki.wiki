@@ -123,10 +123,10 @@ cd --
 rm -r 3x-ui
 ```
 
-## Установка сертификатов SSL
-[Guid](https://serverspace.ru/support/help/lets-encrypt-ubuntu-20-04/)
+## Установка сертификатов SSL (через WEBNAMES)
+[Guide](https://github.com/regtime-ltd/certbot-dns-webnames)
 
-**Для этого нам понадобится купленный домен.**
+**Для этого нам понадобится купленный домен (например, mydomain.ru).**
 
 Откроем порты:
 ```shell
@@ -135,13 +135,33 @@ ufw allow 443
 ```
 
 ```shell
-apt install python3-certbot-nginx
+sudo apt-get install certbot 
+
+mkdir letsencrypt_certbot
+
+cd letsencrypt_certbot && git clone https://github.com/certbot/certbot && git clone https://github.com/regtime-ltd/certbot-dns-webnames
+
+curl -k "https://www.webnames.ru/scripts/json_domain_zone_manager.pl?action=get_config_certbot&domain=mydomain.ru&apikey=*44CFF..*your_api_key*..F7D9E" -o certbot-dns-webnames/config.sh
 ```
 
-Команда для nginx:
 ```shell
-sudo certbot --nginx --agree-tos --preferred-challenges http -d mydomain.ru
+sudo letsencrypt certonly \
+  --manual-public-ip-logging-ok \
+  --agree-tos \
+  --email admin@mydomain.ru \
+  --renew-by-default \
+  -d mydomain.ru \
+  -d "*.mydomain.ru" \
+  --manual \
+  --manual-auth-hook /home/panda/letsencrypt_certbot/certbot-dns-webnames/authenticator.sh \
+  --manual-cleanup-hook /home/panda/letsencrypt_certbot/certbot-dns-webnames/cleanup.sh \
+  --preferred-challenges dns-01 \
+  --server https://acme-v02.api.letsencrypt.org/directory
 ```
+
+** _Все операции нужно производить с правами root._
+
+** _Cкрипт останавливается на 10 минут для добавления записей на DNS-серверы._
 
 Смотрим, куда установились сертификаты.
 
